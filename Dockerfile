@@ -1,11 +1,11 @@
 FROM php:8.2-apache-bookworm
 
-# Version: 1.0.1 (Cache breaker)
+# Version: 1.0.2 (Force Rebuild)
 
-# Fix "More than one MPM loaded" error by ensuring only prefork is used
-RUN a2dismod mpm_event mpm_worker || true \
-    && a2enmod mpm_prefork \
-    && a2enmod rewrite
+# Nuclear MPM fix: Physically delete conflicting MPM mods and enable prefork
+RUN find /etc/apache2/mods-enabled -name "mpm_*.load" -not -name "mpm_prefork.load" -delete && \
+    find /etc/apache2/mods-enabled -name "mpm_*.conf" -not -name "mpm_prefork.conf" -delete && \
+    a2enmod mpm_prefork rewrite
 
 # Install system dependencies for PHP extensions
 RUN apt-get update && apt-get install -y \
@@ -76,7 +76,7 @@ RUN sed -i 's|/var/www/html|/var/www/html|g' /etc/apache2/sites-available/000-de
 # Expose port
 EXPOSE 80
 
-RUN echo "Clean Build - Version 1.0.1"
+RUN echo "Clean Build - Version 1.0.2"
 
 # Start Apache
 CMD ["apache2-foreground"]
