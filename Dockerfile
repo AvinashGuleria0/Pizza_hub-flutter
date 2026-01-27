@@ -1,10 +1,11 @@
 FROM php:8.2-apache-bookworm
 
-# Enable required Apache modules and fix MPM conflict
-RUN a2dismod mpm_event mpm_worker || true \
-    && a2enmod mpm_prefork \
-    && a2enmod rewrite \
-    && a2enmod ssl
+# Enable required Apache modules
+RUN a2enmod rewrite ssl
+
+# Manually ensure only mpm_prefork is loaded to prevent "More than one MPM loaded" error
+RUN rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* && \
+    a2enmod mpm_prefork || true
 
 # Install system dependencies for PHP extensions
 RUN apt-get update && apt-get install -y \
@@ -69,10 +70,13 @@ RUN chmod -R 755 /var/www/html
 RUN chmod -R 775 /var/www/html/cache /var/www/html/custom /var/www/html/modules /var/www/html/themes /var/www/html/data /var/www/html/upload
 
 # Configure Apache
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 RUN sed -i 's|/var/www/html|/var/www/html|g' /etc/apache2/sites-available/000-default.conf
 
 # Expose port
 EXPOSE 80 443
+
+RUN echo "Custom Dockerfile Build Complete"
 
 # Start Apache
 CMD ["apache2-foreground"]
