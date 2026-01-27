@@ -4,7 +4,7 @@ FROM php:8.3-apache
 RUN a2enmod rewrite
 RUN a2enmod ssl
 
-# Install PHP extensions
+# Install system dependencies for PHP extensions
 RUN apt-get update && apt-get install -y \
     default-libmysqlclient-dev \
     zlib1g-dev \
@@ -14,9 +14,13 @@ RUN apt-get update && apt-get install -y \
     libicu-dev \
     libzip-dev \
     libonig-dev \
+    libc-client-dev \
+    libkrb5-dev \
     && rm -rf /var/lib/apt/lists/*
 
+# Configure and install PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg
+RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
 RUN docker-php-ext-install -j$(nproc) \
     mysqli \
     pdo \
@@ -27,7 +31,6 @@ RUN docker-php-ext-install -j$(nproc) \
     mbstring \
     curl \
     imap \
-    openssl \
     json
 
 # Set working directory
