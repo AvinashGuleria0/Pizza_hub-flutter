@@ -1,9 +1,9 @@
 FROM php:8.2-apache-bookworm
 
 # Enable required Apache modules
+RUN a2dismod mpm_event && a2enmod mpm_prefork
 RUN a2enmod rewrite
 RUN a2enmod ssl
-RUN a2dismod mpm_event && a2enmod mpm_prefork
 
 # Install system dependencies for PHP extensions
 RUN apt-get update && apt-get install -y \
