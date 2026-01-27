@@ -1,4 +1,4 @@
-FROM php:8.3-apache
+FROM php:8.2-apache-bookworm
 
 # Enable required Apache modules
 RUN a2enmod rewrite
@@ -34,7 +34,8 @@ RUN docker-php-ext-install -j$(nproc) \
     curl \
     imap \
     bcmath \
-    soap
+    soap \
+    opcache
 
 # Set PHP configuration for SuiteCRM
 RUN { \
@@ -46,6 +47,12 @@ RUN { \
     echo 'error_reporting = E_ALL & ~E_STRICT & ~E_DEPRECATED & ~E_NOTICE'; \
     echo 'display_errors = Off'; \
     echo 'log_errors = On'; \
+    echo 'opcache.memory_consumption=128'; \
+    echo 'opcache.interned_strings_buffer=8'; \
+    echo 'opcache.max_accelerated_files=10000'; \
+    echo 'opcache.revalidate_freq=2'; \
+    echo 'opcache.fast_shutdown=1'; \
+    echo 'opcache.enable_cli=1'; \
     } > /usr/local/etc/php/conf.d/suitecrm.ini
 
 # Set working directory
