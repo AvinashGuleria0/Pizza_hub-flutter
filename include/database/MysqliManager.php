@@ -320,7 +320,7 @@ class MysqliManager extends MysqlManager
             $pos = strpos($configOptions['db_host_name'], ':');
             if ($pos !== false) {
                 $dbhost = substr($configOptions['db_host_name'], 0, $pos);
-                $dbport = substr($configOptions['db_host_name'], $pos + 1);
+                $dbport = (int) substr($configOptions['db_host_name'], $pos + 1);
             }
 
             try {

@@ -349,6 +349,7 @@ abstract class DBManager
                 $message = "Database error";
             }
             $this->log->fatal($message);
+            error_log("SUITECRM DATABASE ERROR: " . $message);
             if ($dieOnError || $this->dieOnError) {
                 if (isset($GLOBALS['app_strings']['ERR_DB_FAIL'])) {
                     sugar_die($GLOBALS['app_strings']['ERR_DB_FAIL']);
