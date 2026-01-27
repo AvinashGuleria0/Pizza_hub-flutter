@@ -337,6 +337,10 @@ class MysqliManager extends MysqlManager
             if (empty($this->database)) {
                 $GLOBALS['log']->fatal("Could not connect to DB server " . $dbhost . " as " . $configOptions['db_user_name'] . ". port " . $dbport . ": " . mysqli_connect_error());
                 if ($dieOnError) {
+                    // During installation, don't die - return false instead so the process can continue
+                    if (!empty($GLOBALS['installing'])) {
+                        return false;
+                    }
                     if (isset($GLOBALS['app_strings']['ERR_NO_DB'])) {
                         sugar_die($GLOBALS['app_strings']['ERR_NO_DB']);
                     } else {
@@ -351,6 +355,10 @@ class MysqliManager extends MysqlManager
         if (!empty($configOptions['db_name']) && !@mysqli_select_db($this->database, $configOptions['db_name'])) {
             $GLOBALS['log']->fatal("Unable to select database {$configOptions['db_name']}: " . mysqli_connect_error());
             if ($dieOnError) {
+                // During installation, don't die - return false instead so the process can continue
+                if (!empty($GLOBALS['installing'])) {
+                    return false;
+                }
                 if (isset($GLOBALS['app_strings']['ERR_NO_DB'])) {
                     sugar_die($GLOBALS['app_strings']['ERR_NO_DB']);
                 } else {

@@ -66,7 +66,19 @@ class DynamicField
         $this->module = (!empty($module)) ? $module : ((isset($_REQUEST['module']) && !empty($_REQUEST['module'])) ? $_REQUEST ['module'] : '');
         $this->base_path = "custom/Extension/modules/{$this->module}/Ext/Vardefs";
         if (isset($sugar_config['dbconfig'])) {
-            $this->db = DBManagerFactory::getInstance();
+            try {
+                $db = DBManagerFactory::getInstance();
+                if ($db !== null) {
+                    $this->db = $db;
+                }
+            } catch (Exception $e) {
+                // During installation or when database is not available, continue without db
+                if (!empty($GLOBALS['installing'])) {
+                    // Silently skip database initialization during installation
+                } else {
+                    error_log("DynamicField: Failed to get database instance - " . $e->getMessage());
+                }
+            }
         }
     }
 
