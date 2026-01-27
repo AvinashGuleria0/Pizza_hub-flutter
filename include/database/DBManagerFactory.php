@@ -137,6 +137,13 @@ class DBManagerFactory
         global $sugar_config;
         static $count = 0, $old_count = 0;
 
+        // During installation, if dbconfig is not fully configured, return null
+        if (empty($sugar_config['dbconfig']) || empty($sugar_config['dbconfig']['db_host_name'])) {
+            if (!empty($GLOBALS['installing'])) {
+                return null;
+            }
+        }
+
         //fall back to the default instance name
         if (empty($sugar_config['db'][$instanceName])) {
             $instanceName = '';

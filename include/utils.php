@@ -3621,9 +3621,16 @@ function sugar_cleanup($exit = false)
     }
 
     pre_login_check();
-    if (class_exists('DBManagerFactory')) {
-        $db = DBManagerFactory::getInstance();
-        $db->disconnect();
+    if (class_exists('DBManagerFactory') && empty($GLOBALS['installing'])) {
+        try {
+            $db = DBManagerFactory::getInstance();
+            if ($db) {
+                $db->disconnect();
+            }
+        } catch (Exception $e) {
+            // Silently catch database connection errors during shutdown
+            error_log("Database error during shutdown: " . $e->getMessage());
+        }
         if ($exit) {
             suite_exit();
         }
