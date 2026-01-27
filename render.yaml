@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: suitecrm
+    env: docker
+    plan: free # Change to 'starter' or higher if you need more power
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    # SuiteCRM needs persistent storage for its configuration and uploads
+    disk:
+      name: suitecrm-data
+      mountPath: /var/www/html/storage
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: 80
