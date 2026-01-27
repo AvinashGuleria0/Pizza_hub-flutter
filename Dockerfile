@@ -14,13 +14,11 @@ RUN apt-get update && apt-get install -y \
     libicu-dev \
     libzip-dev \
     libonig-dev \
-    libc-client-dev \
     libkrb5-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Configure and install PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg
-RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
 RUN docker-php-ext-install -j$(nproc) \
     mysqli \
     pdo \
@@ -30,7 +28,6 @@ RUN docker-php-ext-install -j$(nproc) \
     zip \
     mbstring \
     curl \
-    imap \
     json
 
 # Set working directory
