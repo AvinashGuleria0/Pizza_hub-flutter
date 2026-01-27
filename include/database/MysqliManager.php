@@ -182,10 +182,6 @@ class MysqliManager extends MysqlManager
         if ($keepResult) {
             $this->lastResult = $result;
         }
-        if (!$result && $this->database) {
-            $err = mysqli_error($this->database);
-            error_log("SUITECRM SQL ERROR: [$err] in query: $sql");
-        }
         $this->checkError($msg . ' Query Failed: ' . $sql, $dieOnError);
 
         return $result;
@@ -324,7 +320,7 @@ class MysqliManager extends MysqlManager
             $pos = strpos($configOptions['db_host_name'], ':');
             if ($pos !== false) {
                 $dbhost = substr($configOptions['db_host_name'], 0, $pos);
-                $dbport = (int) substr($configOptions['db_host_name'], $pos + 1);
+                $dbport = substr($configOptions['db_host_name'], $pos + 1);
             }
 
             try {
@@ -378,9 +374,9 @@ class MysqliManager extends MysqlManager
 	    }
 
         // https://github.com/salesagility/SuiteCRM/issues/7107
-        // MySQL 5.7 / 8.0 is stricter regarding missing values in SQL statements and makes some tests fail.
-        // Set a permissive sql_mode to avoid "Field doesn't have a default value" and other strict errors.
-        mysqli_query($this->database, "SET SESSION sql_mode='NO_ENGINE_SUBSTITUTION'");
+        // MySQL 5.7 is stricter regarding missing values in SQL statements and makes some tests fail.
+        // Remove STRICT_TRANS_TABLES from sql_mode so we get the old behaviour again.
+        mysqli_query($this->database, "SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode, 'STRICT_TRANS_TABLES', ''))");
 
         if ($this->checkError('Could Not Connect', $dieOnError)) {
             $GLOBALS['log']->info("connected to db");
