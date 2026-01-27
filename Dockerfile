@@ -6,7 +6,7 @@ RUN a2enmod ssl
 
 # Install PHP extensions
 RUN apt-get update && apt-get install -y \
-    libmysqlclient-dev \
+    default-libmysqlclient-dev \
     zlib1g-dev \
     libpng-dev \
     libjpeg-dev \
