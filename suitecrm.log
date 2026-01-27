@@ -9,3 +9,8 @@ Fri Jan 23 2026 at 08:06:19 [74861][1][SECURITY] Setting logger_file_name to ''.
 Fri Jan 23 2026 at 08:06:19 [74861][1][SECURITY] Log file extension can't be blank.
 Fri Jan 23 2026 at 08:06:33 [74813][-none-][FATAL] SECURITY: User authentication for suitecrm_user failed
 Fri Jan 23 2026 at 08:06:33 [74813][-none-][FATAL] FAILED LOGIN:attempts[1], ip[127.0.0.1], username[suitecrm_user]
+Fri Jan 23 2026 at 09:56:45 [78389][1][FATAL] SugarPHPMailer encountered an error: Invalid address:  (to): 
+Fri Jan 23 2026 at 09:56:45 [78389][1][FATAL] SugarPHPMailer encountered an error: Invalid address:  (to): 
+Fri Jan 23 2026 at 11:26:36 [78008][1][FATAL] Email address save error
+Sat Jan 24 2026 at 06:57:36 [52524][1][FATAL] Email address save error
+Sat Jan 24 2026 at 06:57:43 [9517][1][FATAL] SugarPHPMailer encountered an error: Invalid address:  (to): 

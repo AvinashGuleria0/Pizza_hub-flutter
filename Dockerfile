@@ -16,10 +16,13 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     libkrb5-dev \
     libcurl4-openssl-dev \
+    libc-client-dev \
+    libxml2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Configure and install PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg
+RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
 RUN docker-php-ext-install -j$(nproc) \
     mysqli \
     pdo \
@@ -29,7 +32,21 @@ RUN docker-php-ext-install -j$(nproc) \
     zip \
     mbstring \
     curl \
-    json
+    imap \
+    bcmath \
+    soap
+
+# Set PHP configuration for SuiteCRM
+RUN { \
+    echo 'memory_limit = 512M'; \
+    echo 'upload_max_filesize = 100M'; \
+    echo 'post_max_size = 100M'; \
+    echo 'max_execution_time = 600'; \
+    echo 'date.timezone = UTC'; \
+    echo 'error_reporting = E_ALL & ~E_STRICT & ~E_DEPRECATED & ~E_NOTICE'; \
+    echo 'display_errors = Off'; \
+    echo 'log_errors = On'; \
+    } > /usr/local/etc/php/conf.d/suitecrm.ini
 
 # Set working directory
 WORKDIR /var/www/html
