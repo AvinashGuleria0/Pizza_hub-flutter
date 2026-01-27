@@ -1,11 +1,11 @@
 FROM php:8.2-apache-bookworm
 
-# Enable required Apache modules
-RUN a2enmod rewrite ssl
+# Version: 1.0.1 (Cache breaker)
 
-# Manually ensure only mpm_prefork is loaded to prevent "More than one MPM loaded" error
-RUN rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* && \
-    a2enmod mpm_prefork || true
+# Fix "More than one MPM loaded" error by ensuring only prefork is used
+RUN a2dismod mpm_event mpm_worker || true \
+    && a2enmod mpm_prefork \
+    && a2enmod rewrite
 
 # Install system dependencies for PHP extensions
 RUN apt-get update && apt-get install -y \
@@ -74,9 +74,9 @@ RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 RUN sed -i 's|/var/www/html|/var/www/html|g' /etc/apache2/sites-available/000-default.conf
 
 # Expose port
-EXPOSE 80 443
+EXPOSE 80
 
-RUN echo "Custom Dockerfile Build Complete"
+RUN echo "Clean Build - Version 1.0.1"
 
 # Start Apache
 CMD ["apache2-foreground"]
