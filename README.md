@@ -1,3 +1,10 @@
+
+
+
+https://github.com/user-attachments/assets/94bd3da4-86bf-44e3-892a-9ec566b99141
+
+
+
 # 🍕 E Food
 
 A minimalist Flutter food delivery app focused on the core user journey: browsing, cart management, and checkout—with smooth animations and clean UI.
